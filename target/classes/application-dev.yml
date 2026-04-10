@@ -1,0 +1,68 @@
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://127.0.0.1:5432/nex-cloud?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+    #    url: jdbc:postgresql://10.100.23.42:5433/hohai_nyl?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+    username: postgres
+    password: 123456
+
+  #    driverClassName: org.postgresql.Driver
+#    url: jdbc:postgresql://127.0.0.1:5433/nex-cloud?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    #    url: jdbc:postgresql://10.100.23.42:5433/hohai_nyl?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    username: ubuntu1
+#    password: ubuntu1
+
+#    driverClassName: org.postgresql.Driver
+#    url: jdbc:postgresql://127.0.0.1:5433/smart_ems?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    #    url: jdbc:postgresql://10.100.23.42:5433/hohai_nyl?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    username: baker
+#    password: baker
+
+
+#
+#    driverClassName: org.postgresql.Driver
+#    url: jdbc:postgresql://127.0.0.1:5433/nex-cloud?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    #    url: jdbc:postgresql://10.100.23.42:5433/hohai_nyl?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+#    username: ubuntu1
+#    password: ubuntu1
+  #
+  #    target:
+  #      driverClassName: org.postgresql.Driver
+  #      url: jdbc:postgresql://127.0.0.1:5432/nex-cloud?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+  #      #    url: jdbc:postgresql://10.100.23.42:5433/hohai_nyl?useUnicode=true&characterEncoding=utf8&useSSL=true&autoReconnect=true&reWriteBatchedInserts=true
+  #      username: postgres
+  #      password: 123456
+
+
+
+  application:
+    name: app
+
+
+mybatis-plus:
+  check-config-location: true
+  configuration:
+    map-underscore-to-camel-case: true
+  #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:/mapper/*Mapper.xml
+  type-aliases-package: com.app.pojo
+
+  #mqtt:
+  #  url: tcp://124.70.203.226:8173
+  #  clientId: spring-client-${random.value}
+  #  username: baker
+  #  password:
+  #  default-topic: gateway/hohai/#
+
+
+  # Logger Config
+#logging:
+#  level:
+#    com.app.tool: debug
+server:
+  port: 8089

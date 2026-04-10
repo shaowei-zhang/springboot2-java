@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    routes:
+      # 路由标识(id：标识,具有唯一性)
+      - id: user-consumer-api
+        #目标服务地址(uri：地址,请求转发后的地址),会自动从注册中心获得服务的IP,不需要手动写死
+        uri: lb://consumer
+        #优先级,越小越优先
+        #order: 999
+        #路由条件(predicates：断言)
+        predicates:
+          # 路径匹配,
+          #localhost:8085/user/aa 不能进
+          #localhost:8085/cum/user/aa 能进
+          - Path=/cum/**
+        filters:
+          #路径前缀删除示例：请求/name/bar/foo,StripPrefix=2,去除掉前面两个前缀之后,最后转发到目标服务的路径为/foo
+          #前缀过滤,请求地址：http://localhost:8084/usr/hello
+          #此处配置去掉1个路径前缀,再配置上面的 Path=/usr/**,就将**转发到指定的微服务
+          #因为这个api相当于是服务名,只是为了方便以后nginx的代码加上去的,对于服务提供者service-client来说,不需要这段地址,所以需要去掉
+          - StripPrefix=1
